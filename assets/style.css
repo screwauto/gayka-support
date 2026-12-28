@@ -20,9 +20,12 @@ nav { margin-top: 2rem; }
 .section strong { font-size: 1.25rem; }
 .section span { color: var(--secondary); }
 .back { margin-top: 2.5rem; }
-.pdf-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.pdf-viewer { display: block; width: 100%; height: 80vh; border: 1px solid var(--line); }
-@media (max-width: 32rem) {
-  h1 { font-size: clamp(1.5rem, 6.5vw, 2rem); overflow-wrap: anywhere; }
-  .pdf-viewer { height: 142vw; }
-}
+.document-title { font-size: clamp(1.5rem, 6.5vw, 2.4rem); overflow-wrap: anywhere; text-wrap: balance; }
+.pdf-links { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; margin-bottom: 1rem; }
+#pdf-zoom:not([hidden]) { display: flex; align-items: center; margin-left: auto; }
+#pdf-zoom button { cursor: pointer; font-size: 1.35rem; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .5rem; background: transparent; }
+#pdf-zoom button:disabled { cursor: default; }
+#pdf-zoom output { min-width: 4rem; text-align: center; }
+.pdf-viewer { overflow: auto; max-height: 85vh; }
+.pdf-viewer canvas { display: block; width: var(--zoom, 100%); border: 1px solid var(--line); }
+.pdf-viewer canvas + canvas { margin-top: 1rem; }
