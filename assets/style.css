@@ -18,9 +18,7 @@ h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
 header, .hero { background: #000; color: white; }
 .bar, .brand, .button, .back, .pdf-links, footer, .document { display: flex; align-items: center; }
 .bar { min-height: 5rem; gap: 2.5rem; }
-.brand { gap: .55rem; margin-right: auto; font-size: 1.42rem; font-weight: 750; letter-spacing: -.03em; }
-.brand img, .drawing img { display: block; background: white; filter: invert(1); mix-blend-mode: screen; }
-.brand img { margin-left: -.38rem; }
+.brand { margin-right: auto; font-size: 1.42rem; font-weight: 750; letter-spacing: -.03em; }
 .back:hover, .document:hover span { text-decoration: underline; }
 .button {
   gap: .55rem;
@@ -55,11 +53,10 @@ header, .hero { background: #000; color: white; }
   mask-image: radial-gradient(ellipse, black, transparent 72%);
 }
 .drawing svg { width: 100%; height: auto; position: absolute; }
-.drawing img { position: absolute; width: 58.333%; height: auto; }
+.drawing img { position: absolute; width: 58.333%; height: auto; background: white; filter: invert(1); mix-blend-mode: screen; }
 
 /* Help topics and documents */
 .directory { padding-top: 2.75rem; }
-section { scroll-margin-top: 1.5rem; }
 section + section { margin-top: 2.75rem; }
 section h2 { margin-bottom: 1.35rem; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
@@ -109,8 +106,7 @@ article p a { font-weight: 550; color: black; }
 @media (max-width: 42rem) {
   .bar { min-height: 4.25rem; gap: .4rem; }
   .brand, .back, footer a { min-height: 2.75rem; }
-  .brand { font-size: 1.25rem; gap: .35rem; }
-  .brand img { width: 2.35rem; height: auto; }
+  .brand { font-size: 1.25rem; }
   .button { font-size: .875rem; padding-inline: .85rem; gap: .4rem; }
   .intro { min-height: 0; padding-block: 1rem 2rem; grid-template-columns: 1fr 30%; }
   .intro > div:first-child { display: contents; }
