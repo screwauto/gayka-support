@@ -4,41 +4,125 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  {% assign logo = '/assets/logo.png' | relative_url %}
+  {% assign home = '/' | relative_url %}
+  <link rel="icon" type="image/png" href="{{ logo }}">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.github.build_revision }}">
 </head>
 <body>
-  <header><a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a></header>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{{ home }}"><img src="{{ logo }}" width="48" height="48" alt="">{{ site.title | escape }}</a>
+      <nav aria-label="Навигация">
+        <a href="{{ home }}#help">Помощь</a>
+        <a href="{{ home }}#documents">Документы</a>
+      </nav>
+      <a class="button mail" href="mailto:{{ site.support_email }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        Написать нам
+      </a>
+    </div>
+  </header>
+
   <main>
-    <h1{% if page.pdf %} class="document-title"{% endif %}>{{ page.title | escape }}</h1>
-    {{ content }}
-    {% if page.pdf %}
-      {% assign pdf_url = page.pdf | relative_url %}
-      <div class="pdf-links">
-        <a id="pdf-source" href="{{ pdf_url }}" target="_blank" rel="noopener">Открыть PDF в новой вкладке</a>
-        <a href="{{ pdf_url }}" download>Скачать PDF</a>
-        <div id="pdf-zoom" hidden>
-          <button type="button" aria-label="Уменьшить" disabled>−</button>
-          <output>100%</output>
-          <button type="button" aria-label="Увеличить">+</button>
+    {% if page.url == '/' %}
+      <div class="hero">
+        <div class="wrap intro">
+          <div>
+            <h1>{{ page.title | escape }}</h1>
+            {{ content }}
+          </div>
+          <div class="drawing" aria-hidden="true">
+            <svg viewBox="0 0 480 320">
+              <g stroke="#484848" stroke-width="1">
+                <circle cx="240" cy="160" r="141"/>
+                <circle cx="240" cy="160" r="128" stroke-dasharray="3 5"/>
+                <path d="M135 41v238M345 41v238M64 70h352M64 250h352"/>
+                <path d="M26 160h428M240 0v320" stroke-dasharray="12 5 2 5"/>
+              </g>
+              <path d="M129 70h12m-6-6v12M339 70h12m-6-6v12M129 250h12m-6-6v12M339 250h12m-6-6v12" stroke="#ddd" stroke-width="1.5"/>
+            </svg>
+            <img src="{{ logo }}" width="280" height="280" alt="">
+          </div>
         </div>
       </div>
-      <div class="pdf-viewer" role="region" aria-label="{{ page.title | escape }}" tabindex="0">
-        <p role="status">Для просмотра документа откройте PDF по ссылке выше.</p>
+      {% assign sections = site.pages | where_exp: "item", "item.order != nil" | sort: "order" %}
+      <div class="wrap directory">
+        <section id="help">
+          <h2>Разделы помощи</h2>
+          <div class="cards">
+            {% for item in sections %}
+              {% unless item.pdf %}
+                <a class="card" href="{{ item.url | relative_url }}">
+                  <svg class="symbol" viewBox="0 0 32 32" aria-hidden="true">
+                    {% case item.url %}
+                    {% when '/contacts/' %}
+                      <path d="M4 17v-2a12 12 0 0 1 24 0v6a7 7 0 0 1-7 7h-5"/>
+                      <rect x="3" y="15" width="6" height="9" rx="2"/><rect x="23" y="15" width="6" height="9" rx="2"/>
+                    {% when '/faq/' %}
+                      <path d="m5 14 3-7q.5-1 2-1h12q1.5 0 2 1l3 7 2 3v9h-5v-3H8v3H3v-9l2-3Zm0 0h22M7 18h3m12 0h3M3 12l2 2m22 0 2-2"/>
+                    {% when '/gaika-ai/' %}
+                      <path d="M13 6c1.7 8.5 3.5 10.3 12 12-8.5 1.7-10.3 3.5-12 12C11.3 21.5 9.5 19.7 1 18 9.5 16.3 11.3 14.5 13 6ZM25 2v9m-4.5-4.5h9M4 5v4M2 7h4"/>
+                    {% else %}
+                      <path d="M5 5h22v22H5zM10 12h12m-12 6h8"/>
+                    {% endcase %}
+                  </svg>
+                  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                  <h3>{{ item.title | escape }}</h3>
+                  <p>{{ item.summary | escape }}</p>
+                </a>
+              {% endunless %}
+            {% endfor %}
+          </div>
+        </section>
+        <section id="documents">
+          <h2>Документы</h2>
+          {% for item in sections %}
+            {% if item.pdf %}
+              <a class="document" href="{{ item.url | relative_url }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>
+                <span>{{ item.title | escape }}</span>
+                <small>PDF</small>
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </section>
       </div>
-      <script type="module" src="{{ '/assets/viewer.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
-    {% endif %}
-    {% if page.url == '/' %}
-      <nav aria-label="Разделы поддержки">
-        {% assign sections = site.pages | where_exp: "item", "item.order != nil" | sort: "order" %}
-        {% for item in sections %}
-          <a class="section" href="{{ item.url | relative_url }}">
-            <strong>{{ item.title | escape }}</strong><span>{{ item.summary | escape }}</span>
-          </a>
-        {% endfor %}
-      </nav>
     {% else %}
-      <p class="back"><a href="{{ '/' | relative_url }}">Все разделы поддержки</a></p>
+      <article class="wrap">
+        <a class="back" href="{{ home }}{% if page.pdf %}#documents{% else %}#help{% endif %}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          Все разделы поддержки
+        </a>
+        <h1>{{ page.title | escape }}</h1>
+        {{ content }}
+        {% if page.pdf %}
+          {% assign pdf_url = page.pdf | relative_url %}
+          <div class="pdf-links">
+            <a id="pdf-source" class="button" href="{{ pdf_url }}" target="_blank" rel="noopener">Открыть PDF
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+            <a class="button download" href="{{ pdf_url }}" download>Скачать PDF
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            </a>
+            <div id="pdf-zoom" hidden>
+              <button type="button" aria-label="Уменьшить" disabled>−</button>
+              <output>100%</output>
+              <button type="button" aria-label="Увеличить">+</button>
+            </div>
+          </div>
+          <div class="pdf-viewer" role="region" aria-label="{{ page.title | escape }}" tabindex="0">
+            <p role="status">Для просмотра документа откройте PDF по ссылке выше.</p>
+          </div>
+          <script type="module" src="{{ '/assets/viewer.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
+        {% endif %}
+      </article>
     {% endif %}
   </main>
+  <footer class="wrap">
+    <strong>{{ site.title | escape }}</strong>
+    <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a>
+  </footer>
 </body>
 </html>
