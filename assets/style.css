@@ -112,22 +112,29 @@ article p a { font-weight: 550; color: black; }
 @media (max-width: 42rem) {
   nav { display: none; }
   .bar { min-height: 4.25rem; gap: .4rem; }
-  .brand { font-size: 1.16rem; gap: .3rem; }
+  .brand, .back, footer a { min-height: 2.75rem; }
+  .brand { font-size: 1.25rem; gap: .35rem; }
   .brand img { width: 2.35rem; height: auto; }
   .button { font-size: .875rem; padding-inline: .85rem; gap: .4rem; }
-  .intro { min-height: 0; padding-block: 2.25rem; grid-template-columns: 1fr; }
-  .intro h1 { font-size: clamp(2.35rem, 10.1vw, 3.6rem); }
-  .intro p { max-width: 22rem; margin-top: 1.25rem; }
-  .drawing { position: absolute; right: 0; top: calc(2.25rem + 5.65vw); width: min(36%, 12rem); transform: translateY(-50%); }
+  .intro { min-height: 0; padding-block: 1rem 2rem; grid-template-columns: 1fr 30%; }
+  .intro > div:first-child { display: contents; }
+  .intro h1 { font-size: min(10.1vw, 3.6rem); }
+  .intro p { grid-column: 1 / -1; max-width: 24rem; margin-top: .5rem; }
+  .drawing { grid-area: 1 / 2; width: 125%; justify-self: center; }
   .directory, article { padding-block: 2rem 2.75rem; }
   section + section { margin-top: 2rem; }
   section h2 { margin-bottom: 1rem; }
-  .card { padding: 1.15rem 1rem; column-gap: .7rem; }
+  .card { padding: 1rem; column-gap: .7rem; align-items: center; }
+  .symbol { grid-row: 1; }
+  .card .arrow { grid-row: 1; margin: 0; }
   .card h3 { font-size: 1.12rem; }
+  .card p { grid-column: 1 / -1; }
   .document { gap: .7rem; }
   .document span { font-size: 1rem; }
   .document svg:first-child { display: none; }
-  article { font-size: 1rem; }
+  footer a { display: flex; align-items: center; }
+  article { font-size: 1rem; padding-top: 1rem; }
+  .back { margin-bottom: 1rem; }
   .pdf-links { gap: .5rem; }
   .pdf-links .button { flex: 1 0 auto; padding-inline: .55rem; }
   #pdf-zoom:not([hidden]) { margin-inline: auto; }
@@ -135,6 +142,5 @@ article p a { font-weight: 550; color: black; }
 @media (max-width: 23rem) {
   .mail svg, .document small { display: none; }
   .document .arrow { margin-left: auto; }
-  .drawing { width: 30%; }
   .pdf-links .button svg { display: none; }
 }
