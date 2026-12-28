@@ -60,7 +60,7 @@ nav a:hover, .back:hover, .document:hover span { text-decoration: underline; }
 .drawing img { position: absolute; width: 58.333%; height: auto; }
 
 /* Help topics and documents */
-.directory { padding-block: 2.75rem 4rem; }
+.directory { padding-top: 2.75rem; }
 section { scroll-margin-top: 1.5rem; }
 section + section { margin-top: 2.75rem; }
 section h2 { margin-bottom: 1.35rem; }
@@ -73,7 +73,6 @@ section h2 { margin-bottom: 1.35rem; }
 .card p { color: var(--muted); line-height: 1.45; }
 .card:hover { background: #f7f7f7; border-color: #aaa; }
 .document { gap: 1rem; border-top: 1px solid var(--line); padding: 1.3rem .15rem; }
-.document:last-child { border-bottom: 1px solid var(--line); }
 .document span { font-size: 1.16rem; font-weight: 600; letter-spacing: -.02em; }
 .document small { flex: none; margin-left: auto; font-weight: 600; color: var(--muted); font-size: .8rem; letter-spacing: .04em; }
 @media (prefers-reduced-motion: no-preference) {
@@ -121,7 +120,7 @@ article p a { font-weight: 550; color: black; }
   .intro h1 { font-size: min(10.1vw, 3.6rem); }
   .intro p { grid-column: 1 / -1; max-width: 24rem; margin-top: .5rem; }
   .drawing { grid-area: 1 / 2; width: 125%; justify-self: center; }
-  .directory, article { padding-block: 2rem 2.75rem; }
+  .directory { padding-top: 2rem; }
   section + section { margin-top: 2rem; }
   section h2 { margin-bottom: 1rem; }
   .card { padding: 1rem; column-gap: .7rem; align-items: center; }
@@ -133,7 +132,7 @@ article p a { font-weight: 550; color: black; }
   .document span { font-size: 1rem; }
   .document svg:first-child { display: none; }
   footer a { display: flex; align-items: center; }
-  article { font-size: 1rem; padding-top: 1rem; }
+  article { font-size: 1rem; padding-block: 1rem 2.75rem; }
   .back { margin-bottom: 1rem; }
   .pdf-links { gap: .5rem; }
   .pdf-links .button { flex: 1 0 auto; padding-inline: .55rem; }
