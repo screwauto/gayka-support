@@ -10,20 +10,18 @@ body, h1, h2, h3, p { margin: 0; }
 body { color: #080808; background: white; }
 .wrap { width: min(68rem, 100% - 2 * var(--gap)); margin-inline: auto; }
 a { color: inherit; text-underline-offset: .2em; overflow-wrap: anywhere; }
-a:where(.brand, .button, .card, .back, .document), nav a { text-decoration: none; }
+a:where(.brand, .button, .card, .back, .document) { text-decoration: none; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 svg { flex: none; width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 h1, h2, h3 { line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere; }
 h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
 header, .hero { background: #000; color: white; }
-.bar, .brand, .button, nav, .back, .pdf-links, footer, .document { display: flex; align-items: center; }
+.bar, .brand, .button, .back, .pdf-links, footer, .document { display: flex; align-items: center; }
 .bar { min-height: 5rem; gap: 2.5rem; }
 .brand { gap: .55rem; margin-right: auto; font-size: 1.42rem; font-weight: 750; letter-spacing: -.03em; }
 .brand img, .drawing img { display: block; background: white; filter: invert(1); mix-blend-mode: screen; }
 .brand img { margin-left: -.38rem; }
-nav { gap: 2rem; }
-nav a { font-size: .96rem; font-weight: 500; }
-nav a:hover, .back:hover, .document:hover span { text-decoration: underline; }
+.back:hover, .document:hover span { text-decoration: underline; }
 .button {
   gap: .55rem;
   justify-content: center;
@@ -106,10 +104,9 @@ article p a { font-weight: 550; color: black; }
   .card h3 { margin: 0; }
   .card p { grid-column: 2; font-size: .95rem; }
   .card .arrow { grid-area: 1 / 3 / 3; align-self: center; }
-  .bar, nav { gap: 1.25rem; }
+  .bar { gap: 1.25rem; }
 }
 @media (max-width: 42rem) {
-  nav { display: none; }
   .bar { min-height: 4.25rem; gap: .4rem; }
   .brand, .back, footer a { min-height: 2.75rem; }
   .brand { font-size: 1.25rem; gap: .35rem; }
