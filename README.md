@@ -8,11 +8,16 @@
 | Контакты | [contacts.md](contacts.md) |
 | Гараж и история ТО | [faq.md](faq.md) |
 | ГайкаAI | [gaika-ai.md](gaika-ai.md) |
-| Политика конфиденциальности | [privacy.md](privacy.md) |
+| [Политика конфиденциальности и согласие](https://screwauto.github.io/gayka-support/privacy/) | [privacy.md](privacy.md) · [PDF](docs/privacy.pdf) |
+| [Использование ИИ](https://screwauto.github.io/gayka-support/ai-policy/) | [ai-policy.md](ai-policy.md) · [PDF](docs/ai-policy.pdf) |
 
 ## Как редактировать
 
 Откройте файл раздела на GitHub, нажмите кнопку с карандашом и сохраните изменения. Контактная почта для всего сайта задаётся в [\_config.yml](_config.yml) в поле `support_email`.
+
+## Как обновить PDF
+
+Замените соответствующий файл в папке [docs](docs), сохранив его имя. Ссылки на страницу и PDF останутся прежними. Поле `pdf` в Markdown задаёт путь к документу от корня репозитория. Шаблон автоматически добавляет просмотр и скачивание.
 
 ## Как добавить раздел
 
@@ -20,4 +25,4 @@
 
 ## Публикация
 
-В Settings → Pages укажите Deploy from a branch → main → / (root). После успешной публикации [главную страницу поддержки](https://kovalmark.github.io/Gaika-Support/) можно указать в App Store Connect. Регистр в пути соответствует названию репозитория.
+GitHub Pages публикует [сайт поддержки](https://screwauto.github.io/gayka-support/) из корня ветки `main` (Settings → Pages → Deploy from a branch → main → / (root)).

@@ -1,9 +1,8 @@
 ---
 layout: support
-title: Политика конфиденциальности
+title: Политика конфиденциальности и согласие
 permalink: /privacy/
 order: 4
-summary: Политика приложения «Гайка Авто» в формате PDF.
+summary: Какие данные обрабатывает «Гайка», где они хранятся и как их удалить.
+pdf: /docs/privacy.pdf
 ---
-
-[Открыть политику конфиденциальности (PDF)](https://cloud.mail.ru/public/zLxr/hSwkmsv3e)

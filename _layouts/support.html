@@ -11,6 +11,16 @@
   <main>
     <h1>{{ page.title | escape }}</h1>
     {{ content }}
+    {% if page.pdf %}
+      {% assign pdf_url = page.pdf | relative_url %}
+      <p class="pdf-links">
+        <a href="{{ pdf_url }}" target="_blank" rel="noopener">Открыть PDF в новой вкладке</a>
+        <a href="{{ pdf_url }}" download>Скачать PDF</a>
+      </p>
+      <object class="pdf-viewer" data="{{ pdf_url }}#view=FitH" type="application/pdf" aria-label="{{ page.title | escape }}">
+        <p>Если документ не отображается, <a href="{{ pdf_url }}">откройте PDF отдельно</a>.</p>
+      </object>
+    {% endif %}
     {% if page.url == '/' %}
       <nav aria-label="Разделы поддержки">
         {% assign sections = site.pages | where_exp: "item", "item.order != nil" | sort: "order" %}
